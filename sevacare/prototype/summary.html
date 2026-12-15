@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Case Summary | AI Patient Care</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 AI Patient Care
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main -->
+    <main class="summary-container">
+
+        <!-- Progress -->
+        <div class="step-indicator">
+
+            <div class="step completed">
+                <span>✓</span>
+                Patient
+            </div>
+
+            <div class="step completed">
+                <span>✓</span>
+                Case Taking
+            </div>
+
+            <div class="step completed">
+                <span>✓</span>
+                Documents
+            </div>
+
+            <div class="step active">
+                <span>4</span>
+                Summary
+            </div>
+
+        </div>
+
+
+        <!-- Header -->
+        <section class="summary-header">
+
+            <div>
+                <h1>Patient Case Summary</h1>
+
+                <p>
+                    AI-organized information for physician review
+                </p>
+            </div>
+
+            <div class="ai-badge">
+                ✨ AI Generated
+            </div>
+
+        </section>
+
+
+        <!-- AI Notice -->
+        <div class="ai-warning">
+
+            <div class="warning-icon">
+                ⚠️
+            </div>
+
+            <div>
+                <strong>Doctor Verification Required</strong>
+
+                <p>
+                    This summary is generated from the information
+                    provided by the patient and uploaded documents.
+                    It does not provide an autonomous diagnosis.
+                    The doctor must review and confirm all information.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Patient Information -->
+        <section class="summary-card">
+
+            <div class="card-heading">
+
+                <h2>👤 Patient Information</h2>
+
+                <span class="status-badge">
+                    Registered
+                </span>
+
+            </div>
+
+
+            <div class="patient-summary-grid">
+
+                <div>
+                    <label>Name</label>
+                    <p id="summaryName">-</p>
+                </div>
+
+                <div>
+                    <label>Age</label>
+                    <p id="summaryAge">-</p>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <p id="summaryGender">-</p>
+                </div>
+
+                <div>
+                    <label>Mobile</label>
+                    <p id="summaryPhone">-</p>
+                </div>
+
+                <div>
+                    <label>Language</label>
+                    <p id="summaryLanguage">-</p>
+                </div>
+
+                <div>
+                    <label>Department</label>
+                    <p id="summaryDepartment">-</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Chief Complaint -->
+        <section class="summary-card">
+
+            <div class="card-heading">
+
+                <h2>🩺 Chief Complaint</h2>
+
+            </div>
+
+            <div class="complaint-box">
+
+                <p id="chiefComplaint">
+                    No information provided.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- History -->
+        <section class="summary-card">
+
+            <div class="card-heading">
+
+                <h2>📋 Clinical History</h2>
+
+            </div>
+
+
+            <div id="clinicalHistory">
+
+                <!-- JavaScript will insert answers here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Medical Documents -->
+        <section class="summary-card">
+
+            <div class="card-heading">
+
+                <h2>📄 Previous Medical Documents</h2>
+
+                <span
+                    id="documentStatus"
+                    class="status-badge"
+                >
+                    Checking...
+                </span>
+
+            </div>
+
+
+            <div id="documentDetails">
+
+                <!-- JavaScript will insert document information -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Red Flag -->
+        <section class="red-flag-card">
+
+            <div class="red-flag-icon">
+                🚨
+            </div>
+
+            <div>
+
+                <h2>Emergency / Red Flag Screening</h2>
+
+                <p>
+                    No automatic emergency diagnosis is made.
+                    Any concerning symptoms identified during
+                    case-taking should be reviewed by the doctor.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Doctor Actions -->
+        <section class="doctor-actions">
+
+            <button
+                class="edit-summary-btn"
+                onclick="editCase()"
+            >
+                ✏️ Edit Information
+            </button>
+
+            <button
+                class="confirm-btn"
+                onclick="sendToDoctor()"
+            >
+                👨‍⚕️ Send to Doctor →
+            </button>
+
+        </section>
+
+
+        <!-- Prototype Notice -->
+        <p class="prototype-footer">
+
+            Prototype demonstration — AI summary is simulated
+            using browser data. No medical diagnosis is performed.
+
+        </p>
+
+    </main>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

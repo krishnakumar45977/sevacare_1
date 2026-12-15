@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Emergency Patient | AI Patient Care</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 AI Patient Care
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Emergency Container -->
+
+    <main class="emergency-container">
+
+
+        <!-- Emergency Header -->
+
+        <section class="emergency-header">
+
+            <div class="emergency-icon">
+                🚨
+            </div>
+
+            <div>
+
+                <h1>
+                    Emergency Patient Registration
+                </h1>
+
+                <p>
+                    Please provide only essential information.
+                    Detailed history can be completed by the
+                    medical team later.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Emergency Warning -->
+
+        <div class="emergency-warning">
+
+            <strong>
+                🚑 For Emergency Situations
+            </strong>
+
+            <p>
+                If the patient requires immediate medical
+                attention, please proceed directly to the
+                emergency department. This form is designed
+                to reduce registration and documentation time.
+            </p>
+
+        </div>
+
+
+        <!-- Form -->
+
+        <form
+            id="emergencyForm"
+            class="emergency-form"
+        >
+
+
+            <!-- Basic Information -->
+
+            <section class="emergency-card">
+
+                <h2>
+                    👤 Patient Information
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Patient Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="emergencyName"
+                            placeholder="Enter patient name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="emergencyAge"
+                            placeholder="Enter age"
+                            min="0"
+                            max="120"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Gender
+                        </label>
+
+                        <select
+                            id="emergencyGender"
+                            required
+                        >
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Contact Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="emergencyPhone"
+                            placeholder="Enter contact number"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Emergency Type -->
+
+            <section class="emergency-card">
+
+                <h2>
+                    🚨 Emergency Details
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Type of Emergency
+                    </label>
+
+                    <select
+                        id="emergencyType"
+                        required
+                    >
+
+                        <option value="">
+                            Select emergency type
+                        </option>
+
+                        <option value="Accident / Injury">
+                            Accident / Injury
+                        </option>
+
+                        <option value="Severe Pain">
+                            Severe Pain
+                        </option>
+
+                        <option value="Breathing Difficulty">
+                            Breathing Difficulty
+                        </option>
+
+                        <option value="Unconsciousness">
+                            Unconsciousness
+                        </option>
+
+                        <option value="Severe Bleeding">
+                            Severe Bleeding
+                        </option>
+
+                        <option value="Chest Pain">
+                            Chest Pain
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        What happened?
+                    </label>
+
+                    <textarea
+                        id="emergencyDescription"
+                        rows="4"
+                        placeholder="Briefly describe what happened..."
+                        required
+                    ></textarea>
+
+                </div>
+
+            </section>
+
+
+            <!-- Critical Condition -->
+
+            <section class="emergency-card">
+
+                <h2>
+                    ❤️ Current Condition
+                </h2>
+
+
+                <div class="emergency-options">
+
+
+                    <div class="condition-question">
+
+                        <label>
+                            Is the patient conscious?
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="conscious"
+                                    value="Yes"
+                                    required
+                                >
+                                Yes
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="conscious"
+                                    value="No"
+                                >
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="condition-question">
+
+                        <label>
+                            Is the patient having breathing difficulty?
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="breathing"
+                                    value="Yes"
+                                    required
+                                >
+                                Yes
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="breathing"
+                                    value="No"
+                                >
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="condition-question">
+
+                        <label>
+                            Is there severe bleeding?
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="bleeding"
+                                    value="Yes"
+                                    required
+                                >
+                                Yes
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="bleeding"
+                                    value="No"
+                                >
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Consent -->
+
+            <section class="emergency-consent">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="emergencyConsent"
+                        required
+                    >
+
+                    I confirm that the information provided
+                    is correct to the best of my knowledge.
+
+                </label>
+
+            </section>
+
+
+            <!-- Submit -->
+
+            <div class="emergency-actions">
+
+                <button
+                    type="button"
+                    class="back-btn"
+                    onclick="window.location.href='index.html'"
+                >
+                    ← Back
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="emergency-submit-btn"
+                >
+                    🚑 Send Emergency Case to Doctor
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+        <!-- Footer -->
+
+        <p class="prototype-footer">
+
+            Emergency prototype — information is sent for
+            immediate doctor review. It does not provide
+            autonomous medical diagnosis.
+
+        </p>
+
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

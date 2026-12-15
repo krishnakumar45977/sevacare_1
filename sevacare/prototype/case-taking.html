@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Case Taking | SevaCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+
+        <div>
+            <h2>SevaCare</h2>
+            <span>Digital Patient Care</span>
+        </div>
+    </div>
+
+    <nav>
+        <span class="secure-text">🔒 Secure Session</span>
+    </nav>
+
+</header>
+
+
+<main class="case-page">
+
+    <div class="case-container">
+
+        <!-- Header -->
+
+        <div class="case-header">
+
+            <div>
+                <span class="tag">AI ASSISTED CASE TAKING</span>
+
+                <h1>Let's understand your health</h1>
+
+                <p>
+                    Chat with our AI assistant. You can type
+                    or use your voice.
+                </p>
+            </div>
+
+            <div class="patient-mini-card">
+
+                <div class="patient-avatar">
+                    👤
+                </div>
+
+                <div>
+                    <strong id="patientName">
+                        Patient
+                    </strong>
+
+                    <span id="patientDetails">
+                        Patient Information
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Progress -->
+
+        <div class="case-progress">
+
+            <div class="progress-info">
+
+                <span>
+                    Medical History
+                </span>
+
+                <span id="questionCount">
+                    Starting...
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    id="caseProgress"
+                    class="case-progress-fill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Chat -->
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <!-- Quick replies -->
+        <div class="quick-replies" id="quickReplies"></div>
+
+
+        <!-- Input -->
+
+        <div class="answer-area">
+
+            <textarea
+                id="answerInput"
+                placeholder="Type your answer here... (Enter to send)"
+                rows="3"></textarea>
+
+
+            <div class="input-actions">
+
+                <button
+                    class="voice-input"
+                    onclick="startVoice()">
+
+                    🎙️ Speak
+
+                </button>
+
+
+                <button
+                    id="sendBtn"
+                    class="send-answer"
+                    onclick="submitAnswer()">
+
+                    Send →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Notice -->
+
+        <div class="ai-notice">
+
+            <span>ⓘ</span>
+
+            <p>
+                This AI collects your information and gives general
+                guidance only. It is not a diagnosis or a prescription.
+                Your doctor will review everything. In an emergency,
+                go to the emergency department immediately.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="js/api.js"></script>
+<script src="js/chatbot.js"></script>
+<script>
+
+/* ---------- Patient ---------- */
+
+const patientData =
+    JSON.parse(localStorage.getItem("patient"));
+
+if (patientData) {
+
+    document.getElementById("patientName")
+        .textContent = patientData.name;
+
+    document.getElementById("patientDetails")
+        .textContent =
+        `${patientData.age} years • ${patientData.gender} • ${patientData.department}`;
+
+}
+
+const patientLanguage =
+    (patientData && patientData.language === "tamil") ? "Tamil" : "English";
+
+if (patientLanguage === "Tamil") {
+    document.getElementById("answerInput").placeholder =
+        "உங்கள் பதிலை இங்கே எழுதுங்கள்... (அனுப்ப Enter)";
+}
+
+
+/* ---------- Offline chatbot (no API key needed) ---------- */
+
+const bot = SevaBot.create({
+    patient: patientData || {},
+    lang: patientLanguage
+});
+
+let busy = false;
+let finished = false;
+let lastEmergency = false;
+
+
+/* ---------- Chat UI ---------- */
+
+function addMessage(who, text) {
+
+    const chat = document.getElementById("chatBox");
+
+    const message = document.createElement("div");
+    message.className = "message " + who;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = who === "ai" ? "🤖" : "👤";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const name = document.createElement("span");
+    name.className = "message-name";
+    name.textContent = who === "ai" ? "SevaCare AI" : (patientLanguage === "Tamil" ? "நீங்கள்" : "You");
+
+    const p = document.createElement("p");
+    p.style.whiteSpace = "pre-wrap";
+    p.textContent = text;
+
+    content.appendChild(name);
+    content.appendChild(p);
+    message.appendChild(avatar);
+    message.appendChild(content);
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    return message;
+}
+
+function setBusy(state) {
+
+    busy = state;
+
+    document.getElementById("sendBtn").disabled = state;
+    document.getElementById("answerInput").disabled = state;
+
+    const existing = document.getElementById("typing");
+
+    if (state && !existing) {
+        const t = addMessage("ai", "...");
+        t.id = "typing";
+    }
+
+    if (!state && existing) {
+        existing.remove();
+    }
+}
+
+function updateProgress(p) {
+
+    document.getElementById("questionCount").textContent =
+        patientLanguage === "Tamil"
+            ? `கேள்வி ${p.current} / ${p.total}`
+            : `Question ${p.current} of ${p.total}`;
+
+    document.getElementById("caseProgress").style.width =
+        Math.min(((p.current - 1) / p.total) * 100, 95) + "%";
+}
+
+function showChips(chips) {
+
+    const box = document.getElementById("quickReplies");
+
+    box.innerHTML = "";
+
+    (chips || []).forEach(function (c) {
+
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quick-reply";
+        b.textContent = c.label;
+
+        b.addEventListener("click", function () {
+            sendText(c.label);
+        });
+
+        box.appendChild(b);
+    });
+}
+
+
+/* ---------- Show one bot result on the page ---------- */
+
+function renderResult(result) {
+
+    addMessage("ai", result.reply);
+
+    if (result.done) {
+        finishCaseTaking(result);
+    } else {
+        updateProgress(result.progress);
+        showChips(result.chips);
+        document.getElementById("answerInput").focus();
+    }
+}
+
+
+/* ---------- Offline bot reply (small delay so it feels like chatting) ---------- */
+
+function botReply(result) {
+
+    setBusy(true);
+    showChips([]);
+
+    const delay = 450 + Math.min(result.reply.length * 4, 900);
+
+    return new Promise(function (resolve) {
+
+        setTimeout(function () {
+
+            setBusy(false);
+
+            renderResult(result);
+
+            resolve();
+
+        }, delay);
+    });
+}
+
+
+/* ---------- Server (LLM + vector database) or offline bot ---------- */
+
+let serverMode = false;          // true when the backend LLM is used
+const answersGiven = [];         // what the patient typed (kept for a switch to the offline bot)
+
+// The server could not answer: continue with the offline bot from the same place
+async function switchToOffline() {
+
+    serverMode = false;
+
+    addMessage("ai", patientLanguage === "Tamil"
+        ? "AI சேவையகம் தற்போது கிடைக்கவில்லை. உள்ளமைந்த உதவியாளருடன் தொடர்கிறேன்."
+        : "The AI server is not available right now. I will continue with the built-in assistant.");
+
+    bot.start();
+
+    // replay the earlier answers silently so the bot is at the right question
+    let last = null;
+
+    answersGiven.forEach(function (answer) {
+        last = bot.handle(answer);
+    });
+
+    if (last) {
+        await botReply(last);
+    }
+}
+
+async function respond(answer) {
+
+    answersGiven.push(answer);
+
+    if (serverMode) {
+
+        try {
+
+            setBusy(true);
+            showChips([]);
+
+            const result = await SevaAPI.chat(answer);
+
+            setBusy(false);
+            renderResult(result);
+
+        } catch (err) {
+
+            console.warn("Server chat failed:", err.message);
+            setBusy(false);
+            await switchToOffline();
+        }
+
+        return;
+    }
+
+    await botReply(bot.handle(answer));
+}
+
+
+/* ---------- Patient answer ---------- */
+
+async function sendText(answer) {
+
+    if (busy || finished) {
+        return;
+    }
+
+    answer = (answer || "").trim();
+
+    if (answer === "") {
+        return;
+    }
+
+    addMessage("patient", answer);
+
+    document.getElementById("answerInput").value = "";
+
+    await respond(answer);
+}
+
+function submitAnswer() {
+
+    const input = document.getElementById("answerInput");
+
+    if (input.value.trim() === "") {
+        alert(patientLanguage === "Tamil"
+            ? "உங்கள் பதிலை உள்ளிடுங்கள்."
+            : "Please enter your answer.");
+        return;
+    }
+
+    sendText(input.value);
+}
+
+document.getElementById("answerInput")
+    .addEventListener("keydown", function (e) {
+
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            submitAnswer();
+        }
+
+    });
+
+
+/* ---------- Finish ---------- */
+
+function finishCaseTaking(result) {
+
+    finished = true;
+    lastEmergency = !!result.emergency;
+
+    // First item is the main problem; the summary page relies on that order
+    localStorage.setItem("caseAnswers", JSON.stringify(result.history));
+    localStorage.setItem("aiAdvice", result.advice || result.reply || "");
+
+    if (result.emergency) {
+        localStorage.setItem("emergencyAlert", "true");
+    } else {
+        localStorage.removeItem("emergencyAlert");
+    }
+
+    showChips([]);
+
+    document.getElementById("questionCount").textContent =
+        patientLanguage === "Tamil" ? "வரலாறு முடிந்தது" : "History Completed";
+
+    document.getElementById("caseProgress").style.width = "100%";
+
+    const ta = patientLanguage === "Tamil";
+
+    document.querySelector(".answer-area").innerHTML = result.emergency
+        ? `
+        <button class="primary-btn continue-btn" onclick="goToEmergency()">
+            ${ta ? "அவசர உதவிப் பக்கத்திற்குச் செல்ல →" : "Go to Emergency Help →"}
+        </button>
+        <button class="skip-btn" style="margin-top:10px" onclick="goToDocuments()">
+            ${ta ? "இருந்தாலும் தொடர்க" : "Continue anyway"}
+        </button>`
+        : `
+        <button class="primary-btn continue-btn" onclick="goToDocuments()">
+            ${ta ? "மருத்துவ ஆவணங்களுக்குச் செல்ல →" : "Continue to Medical Documents →"}
+        </button>`;
+}
+
+function goToDocuments() {
+    window.location.href = "documents.html";
+}
+
+function goToEmergency() {
+    window.location.href = "emergency.html";
+}
+
+
+/* ---------- Voice ---------- */
+
+function startVoice() {
+
+    if (!("webkitSpeechRecognition" in window)) {
+        alert("Voice recognition is not supported in this browser. Please type your answer.");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+
+    recognition.lang = patientLanguage === "Tamil" ? "ta-IN" : "en-IN";
+
+    recognition.start();
+
+    recognition.onresult = function (event) {
+        document.getElementById("answerInput").value =
+            event.results[0][0].transcript;
+    };
+}
+
+
+/* ---------- Start the chat ---------- */
+
+(async function () {
+
+    // use the backend AI when it is running and has a key, else the offline bot
+    serverMode = (await SevaAPI.llmReady()) && SevaAPI.caseId() !== "";
+
+    if (serverMode) {
+
+        try {
+
+            setBusy(true);
+
+            const first = await SevaAPI.chatStart();
+
+            setBusy(false);
+
+            updateProgress(first.progress);
+            addMessage("ai", first.reply);
+            showChips(first.chips);
+            document.getElementById("answerInput").focus();
+
+            return;
+
+        } catch (err) {
+
+            console.warn("Server chat could not start:", err.message);
+            setBusy(false);
+            serverMode = false;
+        }
+    }
+
+    const first = bot.start();
+
+    updateProgress(first.progress);
+
+    addMessage("ai", first.reply);
+
+    document.getElementById("answerInput").focus();
+
+})();
+
+</script>
+
+</body>
+
+</html>

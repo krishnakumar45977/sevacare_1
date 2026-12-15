@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Documents | AI Patient Case Taking</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 AI Patient Care
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Help</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Container -->
+    <main class="documents-container">
+
+        <!-- Progress -->
+        <div class="step-indicator">
+
+            <div class="step completed">
+                <span>✓</span>
+                Patient
+            </div>
+
+            <div class="step completed">
+                <span>✓</span>
+                Case Taking
+            </div>
+
+            <div class="step active">
+                <span>3</span>
+                Documents
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                Summary
+            </div>
+
+        </div>
+
+
+        <!-- Heading -->
+        <section class="documents-header">
+
+            <h1>Medical Documents</h1>
+
+            <p>
+                Upload previous prescriptions, laboratory reports,
+                discharge summaries or other medical documents.
+            </p>
+
+        </section>
+
+
+        <!-- Upload Card -->
+        <section class="document-card">
+
+            <div class="upload-area" id="uploadArea">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h2>Upload Medical Documents</h2>
+
+                <p>
+                    Drag and drop your files here or select files
+                    from your device. You can upload up to 1000
+                    documents at the same time.
+                </p>
+
+                <p class="file-info">
+                    Supported: PDF, JPG, JPEG, PNG (maximum 1000 files)
+                </p>
+
+                <input
+                    type="file"
+                    id="documentInput"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    multiple
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    onclick="document.getElementById('documentInput').click()"
+                >
+                    Choose Files
+                </button>
+
+            </div>
+            <div class="no-document-option">
+
+    <div>
+        <h3>Don't have previous medical documents?</h3>
+
+        <p>
+            No problem. You can continue without uploading
+            any previous medical records.
+        </p>
+    </div>
+
+    <button
+        type="button"
+        class="skip-btn"
+        onclick="skipDocuments()"
+    >
+        Continue Without Documents →
+    </button>
+
+</div>
+
+
+            <!-- Selected Files -->
+            <div id="selectedFile" class="selected-file hidden">
+
+                <div class="file-details">
+
+                    <h3 id="fileName">0 files selected</h3>
+
+                    <p id="fileSize">Total size</p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="remove-btn"
+                    title="Remove all files"
+                    onclick="removeDocument()"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+
+            <!-- Analyze Button -->
+            <button
+                id="analyzeBtn"
+                class="analyze-btn hidden"
+                onclick="analyzeDocument()"
+            >
+                Analyze Documents
+            </button>
+
+
+            <!-- Processing -->
+            <div
+                id="processing"
+                class="processing hidden"
+            >
+
+                <div class="loader"></div>
+
+                <h3 id="processingTitle">Analyzing documents...</h3>
+
+                <p id="processingText">
+                    Extracting important medical information
+                </p>
+
+                <div class="batch-bar">
+                    <div id="batchFill" class="batch-fill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- OCR Result -->
+            <div
+                id="ocrResult"
+                class="ocr-result hidden"
+            >
+
+                <div class="result-title">
+
+                    <div>
+                        <h2>Extracted Information</h2>
+
+                        <span class="prototype-badge">
+                            OCR
+                        </span>
+                    </div>
+
+                    <span class="success-icon">✓</span>
+
+                </div>
+
+
+                <p class="result-note">
+                    Please verify the extracted information before
+                    continuing. You can correct any field.
+                </p>
+
+
+                <p id="ocrStats" class="ocr-stats"></p>
+
+                <div id="docList" class="doc-list"></div>
+
+                <button
+                    type="button"
+                    id="showMoreBtn"
+                    class="skip-btn hidden"
+                    onclick="showMoreDocs()"
+                >
+                    Show more documents
+                </button>
+
+
+                <button
+                    class="primary-btn continue-btn"
+                    onclick="continueToSummary()"
+                >
+                    Verify & Continue →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Information -->
+        <section class="document-info">
+
+            <div class="info-box">
+
+                <div class="info-icon">
+                    🔐
+                </div>
+
+                <div>
+
+                    <h3>Your Information is Protected</h3>
+
+                    <p>
+                        Medical documents should only be used for
+                        patient care and must be handled securely.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+                    👨‍⚕️
+                </div>
+
+                <div>
+
+                    <h3>Doctor Verification</h3>
+
+                    <p>
+                        Extracted information is only a draft.
+                        The doctor will verify and confirm it.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ocr.js"></script>
+
+</body>
+</html>

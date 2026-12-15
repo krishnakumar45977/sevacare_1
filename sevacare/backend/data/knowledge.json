@@ -1,0 +1,98 @@
+[
+  {
+    "id": "case-taking-guide",
+    "title": "How to take a good case history",
+    "department": "General",
+    "text": "A good history covers: main complaint in the patient's words, when it started and whether it is getting better or worse, how severe it is (mild, moderate, severe or 1 to 10), where it is and whether it spreads, what makes it better or worse, other symptoms that come with it, similar episodes before, current medicines, allergies to medicines or food, past illnesses and surgeries, and family history when relevant. Ask one short question at a time and use simple words."
+  },
+  {
+    "id": "emergency-red-flags",
+    "title": "Emergency red flags",
+    "department": "Emergency",
+    "text": "Send the patient to the emergency department immediately for: chest pain or pressure, severe difficulty breathing, blue lips, fainting or unconsciousness, signs of stroke (face drooping, arm weakness, slurred speech), seizure, heavy bleeding that does not stop, vomiting blood or black stools, severe allergic reaction with swelling of face or throat, poisoning or overdose, severe head injury, and thoughts of self-harm. Do not continue routine questions when these appear."
+  },
+  {
+    "id": "fever-adult",
+    "title": "Fever in adults",
+    "department": "General Medicine",
+    "text": "Ask how many days, the highest temperature, chills, cough, sore throat, burning urine, loose motion, body pain, rash, recent travel, and mosquito-borne illness in the area. Self-care: rest, plenty of fluids, light food, light clothing, and check the temperature regularly. See a doctor soon if fever lasts more than 3 days, is above 39.5 C (103 F), or comes with severe headache, stiff neck, confusion, rash, breathlessness, persistent vomiting, or if the patient is pregnant, elderly, diabetic or has low immunity."
+  },
+  {
+    "id": "fever-child",
+    "title": "Fever in children",
+    "department": "Paediatrics",
+    "text": "Ask the child's age, how long the fever has lasted, whether the child is drinking, passing urine and playing, vomiting, rash, ear pulling, cough, and vaccination status. Keep the child hydrated and lightly dressed. A baby under 3 months with any fever, a child who is very sleepy or hard to wake, has fits, a stiff neck, fast breathing, a rash that does not fade on pressure, or refuses all fluids must be seen urgently."
+  },
+  {
+    "id": "cough-cold",
+    "title": "Cough and cold",
+    "department": "General Medicine / ENT",
+    "text": "Ask about duration, dry or wet cough, colour of phlegm, fever, wheeze, breathlessness, night cough, smoking, and contact with someone who has tuberculosis or COVID-19. Self-care: warm fluids, steam inhalation, rest, avoid cold drinks and dust. See a doctor if cough lasts more than 2 weeks, there is blood in phlegm, breathing difficulty, chest pain, weight loss, or night sweats."
+  },
+  {
+    "id": "sore-throat-ent",
+    "title": "Throat, ear and nose problems",
+    "department": "ENT",
+    "text": "Ask about pain on swallowing, voice change, ear pain or discharge, hearing loss, blocked nose, sneezing, facial pain, and nose bleeds. Self-care: warm salt-water gargles, warm fluids, steam, and avoid putting anything in the ear. See a doctor for sudden hearing loss, severe throat pain with drooling or difficulty swallowing, repeated nose bleeds, or symptoms lasting more than a week."
+  },
+  {
+    "id": "headache",
+    "title": "Headache",
+    "department": "General Medicine",
+    "text": "Ask where the pain is, how it started (suddenly or slowly), how long it lasts, nausea, vomiting, sensitivity to light, vision changes, fever, neck stiffness, recent head injury, screen time, sleep, and stress. Self-care: rest in a quiet dark room, drink water, regular meals and sleep. Emergency signs: the worst headache of life, sudden onset, weakness or numbness, confusion, fits, vision loss, headache after head injury, or headache with fever and stiff neck."
+  },
+  {
+    "id": "abdominal-gastro",
+    "title": "Stomach pain, vomiting and loose motion",
+    "department": "General Medicine / General Surgery",
+    "text": "Ask where the pain is, how long, relation to food, vomiting, loose motion, blood in vomit or stool, fever, burning urine, last menstrual period in women, and recent unusual food. Self-care: small sips of water or ORS, light food, avoid spicy and oily food. See a doctor urgently for severe or increasing pain, a hard swollen belly, blood in vomit or stool, signs of dehydration (very dry mouth, no urine, dizziness), or pain in the lower right abdomen."
+  },
+  {
+    "id": "chest-pain-heart",
+    "title": "Chest pain and heart symptoms",
+    "department": "Cardiology",
+    "text": "Chest pain, pressure or tightness, especially with sweating, breathlessness, nausea, or pain spreading to the arm, jaw or back, needs emergency care immediately. Ask about onset, exertion, duration, palpitations, fainting, swelling of the feet, and known heart disease, diabetes, high blood pressure, smoking and family history. Do not let the patient walk or drive; keep them seated and rest."
+  },
+  {
+    "id": "breathing-asthma",
+    "title": "Breathing difficulty and asthma",
+    "department": "General Medicine",
+    "text": "Ask whether breathlessness came suddenly, wheeze, cough, triggers such as dust or cold, known asthma or allergy, fever, and leg swelling. Sit upright and stay calm. Blue lips, being unable to speak full sentences, severe wheeze not relieved by the patient's usual inhaler, or chest pain means emergency care."
+  },
+  {
+    "id": "back-joint-injury",
+    "title": "Back pain, joint pain and injuries",
+    "department": "Orthopaedics",
+    "text": "Ask how it started (injury or slowly), which joint or part of the back, swelling, whether the patient can bear weight, numbness or tingling, night pain, fever, and weakness. Self-care: rest the area, apply a cold pack for 15 to 20 minutes for fresh injuries, avoid heavy lifting. See a doctor for deformity, inability to bear weight, numbness or weakness in the legs, loss of bladder or bowel control, or severe swelling."
+  },
+  {
+    "id": "skin-allergy",
+    "title": "Skin rash, itching and allergy",
+    "department": "Dermatology",
+    "text": "Ask when the rash started, where it is, itching, pain, fever, new soap, cosmetics, medicines or food, and similar rash in family members. Self-care: keep the area clean and dry, avoid scratching and known triggers. Emergency: swelling of lips, face or tongue, difficulty breathing, or a rash spreading fast with fever or blisters."
+  },
+  {
+    "id": "diabetes",
+    "title": "Diabetes and blood sugar symptoms",
+    "department": "General Medicine",
+    "text": "Increased thirst, frequent urination, tiredness, blurred vision, slow-healing wounds and weight loss can point to high blood sugar. Ask about known diabetes, medicines or insulin, recent sugar readings, diet and infections. Very high sugar with vomiting, drowsiness or fruity breath is an emergency. Sweating, shaking and confusion in a diabetic can mean low sugar; give sugar if awake and get help."
+  },
+  {
+    "id": "blood-pressure",
+    "title": "High blood pressure",
+    "department": "General Medicine / Cardiology",
+    "text": "Ask about known hypertension, current medicines, recent readings, headache, dizziness, chest pain, swelling, salt intake, and family history. Advice is to take prescribed medicines regularly, reduce salt, stay active and check readings. A very high reading with severe headache, chest pain, vision problems, weakness or confusion needs emergency care."
+  },
+  {
+    "id": "urinary",
+    "title": "Urinary problems",
+    "department": "General Medicine / General Surgery",
+    "text": "Ask about burning, frequency, urgency, blood in urine, back or flank pain, fever, and for men difficulty passing urine. Self-care: drink plenty of water. See a doctor for fever with flank pain, blood in urine, inability to pass urine, or pregnancy."
+  },
+  {
+    "id": "using-documents",
+    "title": "Using the patient's previous documents",
+    "department": "General",
+    "text": "Previous prescriptions show past diagnoses and medicines, laboratory reports show values such as haemoglobin, blood sugar or creatinine, and discharge summaries show earlier admissions. OCR text can contain mistakes, so confirm important details such as medicine names and allergies with the patient and let the doctor verify."
+  }
+]

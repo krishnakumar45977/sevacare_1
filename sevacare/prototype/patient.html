@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Registration | SevaCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">✚</div>
+
+            <div>
+                <h2>SevaCare</h2>
+                <span>Digital Patient Care</span>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Registration -->
+
+    <main class="registration-page">
+
+        <div class="registration-container">
+
+            <div class="registration-header">
+
+                <span class="tag">
+                    STEP 1 OF 4
+                </span>
+
+                <h1>Patient Registration</h1>
+
+                <p>
+                    Please provide your basic information to begin
+                    your digital case-taking process.
+                </p>
+
+            </div>
+
+
+            <!-- Progress -->
+
+            <div class="registration-progress">
+
+                <div class="progress-active"></div>
+
+            </div>
+
+
+            <!-- Form -->
+
+            <form id="patientForm">
+
+                <div class="form-section">
+
+                    <h2>Personal Information</h2>
+
+                    <p class="form-description">
+                        Enter the patient's basic details.
+                    </p>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter patient's full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Age
+                            </label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                placeholder="Enter age (1 - 99)"
+                                min="1"
+                                max="99"
+                                step="1"
+                                inputmode="numeric"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Gender
+                            </label>
+
+                            <select id="gender" required>
+
+                                <option value="">
+                                    Select gender
+                                </option>
+
+                                <option>
+                                    Male
+                                </option>
+
+                                <option>
+                                    Female
+                                </option>
+
+                                <option>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="10-digit mobile number"
+                                maxlength="10"
+                                minlength="10"
+                                pattern="[0-9]{10}"
+                                inputmode="numeric"
+                                title="Enter exactly 10 digits"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Preferred Language
+                            </label>
+
+                            <select id="language" required>
+
+                                <option value="">
+                                    Select language
+                                </option>
+
+                                <option value="english">
+                                    English
+                                </option>
+
+                                <option value="tamil">
+                                    தமிழ் (Tamil)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Visit Information -->
+
+                <div class="form-section">
+
+                    <h2>Visit Information</h2>
+
+                    <p class="form-description">
+                        Tell us why you are visiting the hospital.
+                    </p>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Department <small class="hint">(select one or more)</small>
+                        </label>
+
+                        <div class="dept-grid" id="departmentGroup">
+
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="General Medicine">
+                                <span>General Medicine</span>
+                            </label>
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="Cardiology">
+                                <span>Cardiology</span>
+                            </label>
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="Orthopaedics">
+                                <span>Orthopaedics</span>
+                            </label>
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="Paediatrics">
+                                <span>Paediatrics</span>
+                            </label>
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="General Surgery">
+                                <span>General Surgery</span>
+                            </label>
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="ENT">
+                                <span>ENT</span>
+                            </label>
+                            <label class="dept-option">
+                                <input type="checkbox" name="department" value="Dermatology">
+                                <span>Dermatology</span>
+                            </label>
+
+                        </div>
+
+                        <p class="field-error hidden" id="deptError">
+                            Please select at least one department.
+                        </p>
+
+                    </div>
+
+
+                    <div class="visit-type">
+
+                        <label class="visit-option">
+
+                            <input
+                                type="radio"
+                                name="visit"
+                                value="normal"
+                                checked
+                            >
+
+                            <div>
+
+                                <strong>
+                                    🩺 Normal Consultation
+                                </strong>
+
+                                <p>
+                                    I want to provide my medical
+                                    history before meeting the doctor.
+                                </p>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="visit-option emergency-option">
+
+                            <input
+                                type="radio"
+                                name="visit"
+                                value="emergency"
+                            >
+
+                            <div>
+
+                                <strong>
+                                    🚨 Emergency
+                                </strong>
+
+                                <p>
+                                    This is an urgent medical situation.
+                                </p>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Consent -->
+
+                <div class="consent-box">
+
+                    <div class="consent-icon">
+                        🔐
+                    </div>
+
+                    <div>
+
+                        <h3>Your Privacy Matters</h3>
+
+                        <p>
+                            Your information will be used only for
+                            healthcare and case-taking purposes.
+                            The doctor will review the information
+                            before making any medical decision.
+                        </p>
+
+                        <label class="consent-check">
+
+                            <input
+                                type="checkbox"
+                                id="consent"
+                                required
+                            >
+
+                            <span>
+                                I understand and agree to provide
+                                my information for this consultation.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Buttons -->
+
+                <div class="form-buttons">
+
+                    <a
+                        href="index.html"
+                        class="back-btn"
+                    >
+                        ← Back
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Continue →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/api.js"></script>
+    <script>
+
+        const form = document.getElementById("patientForm");
+        const ageInput = document.getElementById("age");
+        const phoneInput = document.getElementById("phone");
+
+        // Age: digits only, 1 to 99
+        ageInput.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 2);
+            if (this.value !== "" && Number(this.value) < 1) {
+                this.value = "";
+            }
+        });
+
+        // Mobile: digits only, maximum 10
+        phoneInput.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 10);
+            this.setCustomValidity(
+                this.value.length === 10 ? "" : "Mobile number must be exactly 10 digits."
+            );
+        });
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const age = Number(ageInput.value);
+
+            if (!Number.isInteger(age) || age < 1 || age > 99) {
+                alert("Age must be between 1 and 99.");
+                ageInput.focus();
+                return;
+            }
+
+            const phone = phoneInput.value;
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                alert("Mobile number must be exactly 10 digits.");
+                phoneInput.focus();
+                return;
+            }
+
+            const departments = Array.from(
+                document.querySelectorAll('input[name="department"]:checked')
+            ).map(function (box) { return box.value; });
+
+            const deptError = document.getElementById("deptError");
+
+            if (departments.length === 0) {
+                deptError.classList.remove("hidden");
+                document.getElementById("departmentGroup").scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+
+            deptError.classList.add("hidden");
+
+            const visit = document.querySelector('input[name="visit"]:checked');
+
+            // Store temporarily in browser
+            const patient = {
+                name: document.getElementById("name").value.trim(),
+                age: age,
+                gender: document.getElementById("gender").value,
+                phone: phone,
+                language: document.getElementById("language").value,
+                departments: departments,
+                department: departments.join(", "),   // other pages read this
+                visit: visit ? visit.value : "normal"
+            };
+
+            localStorage.setItem("patient", JSON.stringify(patient));
+
+            // Create the case on the backend (if it is running), then go to the next page.
+            // If the backend is not running the next pages work on their own.
+            const goNext = function () {
+                window.location.href = "case-taking.html";
+            };
+
+            SevaAPI.register(patient).then(goNext, goNext);
+
+        });
+
+        // Hide the error as soon as one box is ticked
+        document.getElementById("departmentGroup").addEventListener("change", function () {
+            document.getElementById("deptError").classList.add("hidden");
+        });
+
+    </script>
+
+</body>
+
+</html>
